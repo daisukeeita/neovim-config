@@ -37,14 +37,24 @@ return {
 					blink_cmp = {
 						style = "bordered",
 					},
+					dadbod_ui = true,
+					dap_ui = true,
 					mason = true,
 					mini = {
 						enabled = true,
+						indentscope_color = "", -- catppuccin color (eg. `lavender`) Default: text
 					},
+					navic = {
+						enabled = false,
+						custom_bg = "NONE", -- "lualine" will set background to mantle
+					},
+					neotest = true,
 					noice = true,
 					telescope = {
 						enabled = true,
 					},
+					treesitter_context = true,
+					which_key = true,
 				},
 			})
 			vim.cmd.colorscheme("catppuccin-nvim")
@@ -91,6 +101,11 @@ return {
 	},
 	{
 		"SmiteshP/nvim-navic",
+		config = function()
+			require("nvim-navic").setup({
+				highlight = true,
+			})
+		end,
 	},
 	{
 		"sphamba/smear-cursor.nvim",
